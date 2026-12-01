@@ -8,10 +8,11 @@ import { WhereItLooked } from "@/components/story/WhereItLooked";
 import { PairPicker } from "@/components/story/PairPicker";
 import { CLASS_VS_PROJECT } from "@/lib/classConcepts";
 import { Term } from "@/components/Term";
-import { getProductsSample } from "@/lib/data";
+import { getPipelineStats, getProductsSample } from "@/lib/data";
+import { LearnCnnStory } from "@/components/story/learn/LearnCnnStory";
 import { flatten, pairToStoryInput, type StoryInput } from "@/lib/story";
 import type { CnnFullResult } from "@/lib/inference";
-import type { ProductPair } from "@/lib/types";
+import type { PipelineStats, ProductPair } from "@/lib/types";
 
 function UploadBox({ label, src, onFile }: { label: string; src: string | null; onFile: (f: File) => void }) {
   const ref = useRef<HTMLInputElement>(null);
@@ -39,6 +40,9 @@ function UploadBox({ label, src, onFile }: { label: string; src: string | null; 
 
 export default function TryItPage() {
   const [pairs, setPairs] = useState<ProductPair[]>([]);
+  const [featured, setFeatured] = useState<ProductPair | null>(null);
+  const [stats, setStats] = useState<PipelineStats | null>(null);
+  const liveDemoRef = useRef<HTMLElement>(null);
   const [selected, setSelected] = useState<ProductPair | null>(null);
   const [sellerSrc, setSellerSrc] = useState<string | null>(null);
   const [customerSrc, setCustomerSrc] = useState<string | null>(null);
@@ -50,10 +54,12 @@ export default function TryItPage() {
     getProductsSample()
       .then((d) => {
         setPairs(d.products);
-        const featured = d.products.find((p) => p.featured) ?? d.products[0];
-        if (featured) choose(featured);
+        const feat = d.products.find((p) => p.featured) ?? d.products[0];
+        setFeatured(feat ?? null);
+        if (feat) choose(feat);
       })
       .catch((e) => console.error("Could not load examples", e));
+    getPipelineStats().then(setStats).catch((e) => console.error("Could not load stats", e));
     const created = uploads.current;
     return () => created.forEach((u) => URL.revokeObjectURL(u));
   }, []);
@@ -84,7 +90,15 @@ export default function TryItPage() {
 
   return (
     <div className="bg-paper-grain">
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 space-y-6">
+      {stats && (
+        <LearnCnnStory pair={featured} finalPairs={stats.labeling.final_pairs} inputSize={stats.cnn.input_size}
+          embeddingDim={stats.cnn.embedding_dim} backbone={stats.cnn.backbone}
+          onTry={() => liveDemoRef.current?.scrollIntoView({
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start",
+          })} />
+      )}
+
+      <section id="live-demo" ref={liveDemoRef} className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 space-y-6 scroll-mt-16">
         <div className="space-y-2">
           <h1 className="font-heading text-4xl font-bold uppercase tracking-wide text-neutral-900 dark:text-white">Try it</h1>
           <p className="text-neutral-700 dark:text-neutral-300">

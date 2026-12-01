@@ -44,6 +44,26 @@ export const TERMS = {
     label: "AUC",
     def: "How well a score separates two groups. 0.5 = coin flip, 1.0 = perfect.",
   },
+  neuron: {
+    label: "Neuron",
+    def: "The smallest unit of a neural network: it multiplies its inputs by weights, adds them up and passes the total through an activation.",
+  },
+  weights: {
+    label: "Weights",
+    def: "The numbers a network learns: each one says how much an input matters.",
+  },
+  activation: {
+    label: "Activation",
+    def: "A simple rule (like 'negative becomes 0') that decides how strongly a neuron fires.",
+  },
+  convolution: {
+    label: "Convolution",
+    def: "Sliding a small filter over an image and recording how well each spot matches the filter's pattern.",
+  },
+  pooling: {
+    label: "Pooling",
+    def: "Shrinking a feature map by keeping only the strongest value in each small patch.",
+  },
   f1: {
     label: "F1 score",
     def: "One number for how well a model finds the cases it's looking for, balancing misses and false alarms. 1.0 = perfect.",

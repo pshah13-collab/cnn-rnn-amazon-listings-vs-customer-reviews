@@ -272,15 +272,29 @@ The UI says **"Looks worse score"** (never "Photo Gap Score"). One color scale e
 - `<PairPicker>` strip of the 24 example pairs inside the sticky panel; choosing one re-runs the story.
 - 3 headline cards + buttons to Try it and Results.
 
-### `/demo` — Try it
-- Same `<CnnStory>` but `mode="class"`: technical step titles, no autoplay (Next button), and a "From class" card per
-  step (`web/src/lib/classConcepts.ts`, from the MSIS 2636 lectures and notebooks: convolution, pooling, why deep
-  learning, transfer learning, fine-tuning/early stopping, softmax, post-analysis), plus a collapsible
-  "CNN we built in class vs. this project" comparison and RNN concept cards under the review reader.
-- Home uses `mode="story"`: plain shopper language, no course terms.
-- Upload a listing photo + a customer photo (or pick an example) → the same `<CnnStory>` with autoplay + buttons.
+### `/demo` — Photos (CNN)
+- **Scroll story first** (`web/src/components/story/learn/LearnCnnStory.tsx` + `Chapters.tsx`): a sticky visual +
+  caption (max 2 sentences) driven by Framer Motion `useScroll`, 8 chapters, side progress dots (click = scroll to
+  chapter), reduced motion = no animation but chapters still switch, mobile = visual on top, caption below:
+  1 one neuron → 2 a neural network (forward pass + error flowing back) → 3 why images break it (224×224×3 flattened)
+  → 4 convolution (3×3 edge filter run for real in the browser on a 32×32 copy of the featured customer photo;
+  built-in sample image if the photo can't be read because of CORS) → 5 pooling (2×2 max on that feature map)
+  → 6 a simple digit CNN (28×28 → conv 16 → 14×14 → conv 36 → 7×7 → flatten → 128 → 0–9) → 7 transfer learning
+  (frozen blocks, last blocks unlock) → 8 this project's Siamese model with the featured pair's real photos and score
+  + a "Try it with your photos ↓" button that scrolls to `#live-demo`. Project numbers (final pairs, input size,
+  embedding size, backbone, the pair's score) come from `pipeline_stats.json` / `products_sample.json`.
+- Then the live demo (`#live-demo`): upload a listing photo + a customer photo (or pick an example) → `<CnnStory>`
+  with `mode="class"`: technical step titles, Next button, a "Key idea" card per step (`web/src/lib/classConcepts.ts`),
+  and a collapsible "basic CNN vs. this project" comparison. Home no longer uses `<CnnStory>`.
+- `<WhereItLooked>` under it: "Show where the CNN looked" toggle. Example pairs = precomputed Grad-CAM (red = pushed
+  toward "looks worse", blue = didn't matter); uploads = the live difference map from fmap_3 (red = the photos differ
+  most), passed up from `<CnnStory onResult>`.
+- A card linking to `/reviews`. Photos stay in the browser.
+
+### `/reviews` — Reviews (RNN)
 - `<ReviewReader>`: type a review; the LSTM reads it word by word; each word is colored by how much it moved
-  P(unhappy) (red = toward unhappy, blue = toward happy) with a small line chart. Photos stay in the browser.
+  P(unhappy) (red = toward unhappy, blue = toward happy). Text-model score bars (F1/accuracy/recall/precision toggle),
+  unhappy-review rate by year per product type, RNN key ideas under the hood.
 
 ### `/play` — Can you beat the CNN?
 - 10 rounds from `products_sample.json` (5 looks worse + 5 match, shuffled). Guess "Matches" / "Looks worse"
