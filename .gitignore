@@ -1,0 +1,20 @@
+# Dependencies & build output
+node_modules/
+.next/
+out/
+
+# OS / editor
+.DS_Store
+
+# Secrets
+.env*
+
+# Archives / backups
+*.zip
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+
+# Note: web/public/models/ (cnn.onnx, rnn.onnx, vocab.json, model_meta.json), web/public/data/
+# and the ort-wasm files in web/public/ are NOT ignored: the site needs them.

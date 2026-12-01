@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --reel-bg: #16161A;
+  --reel-panel: #232329;
+  --reel-border: #32323B;
+  --reel-text: #F2F2F0;
+  --reel-muted: #9E9EA8;
+
+  --real-paper: #F7F3EA;
+  --real-kraft: #C9A27A;
+  --real-panel: #EFE9DC;
+  --real-border: #DDD4C2;
+  --real-text: #2B2620;
+  --real-muted: #786F63;
+
+  --stamp-red: #D6453D;
+  --stamp-teal: #2A9D8F;
+
+  --background: #F7F3EA;
+  --foreground: #2B2620;
+}
+
+.dark {
+  --background: #111114;
+  --foreground: #F2F2F0;
+
+  --real-paper: #1E1A16;
+  --real-panel: #26211C;
+  --real-border: #3D352D;
+  --real-text: #EBE5DB;
+  --real-muted: #A89D8F;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  min-height: 100vh;
+}
+
+/* Subtle SVG paper texture (REAL) */
+.bg-paper-grain {
+  background-image: radial-gradient(rgba(43, 38, 32, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+.dark .bg-paper-grain {
+  background-image: radial-gradient(rgba(235, 229, 219, 0.04) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Subtle SVG film grain (REEL) */
+.bg-film-grain {
+  background-image: radial-gradient(rgba(242, 242, 240, 0.06) 1px, transparent 0);
+  background-size: 12px 12px;
+}
+
+/* Sprocket holes pattern */
+.sprocket-strip {
+  background-image: radial-gradient(#000000 35%, transparent 36%);
+  background-size: 16px 16px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Packing tape aesthetic */
+.packing-tape {
+  background: rgba(201, 162, 122, 0.45);
+  backdrop-filter: blur(2px);
+  border-top: 1px dashed rgba(201, 162, 122, 0.7);
+  border-bottom: 1px dashed rgba(201, 162, 122, 0.7);
+}
+
+/* Stamp ink texture */
+.stamp-border {
+  border-width: 3px;
+  border-style: double;
+  mask-image: radial-gradient(circle at 50% 50%, black 70%, transparent 110%);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

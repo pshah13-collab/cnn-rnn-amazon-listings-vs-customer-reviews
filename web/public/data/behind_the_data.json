@@ -1,0 +1,61 @@
+{
+  "placeholder": false,
+  "generated_at": "2026-11-30T00:00:00Z",
+  "source_note": "Numbers not in pipeline_stats.json come from docs/decisions.md (Phases 1-5).",
+  "categories": [
+    { "type": "Phone cases", "leaves": ["Basic Cases", "Cases", "Hard Shell Cases", "Flip Cases"] },
+    { "type": "Smartwatch bands", "leaves": ["Smartwatch Bands"] },
+    { "type": "Earbuds", "leaves": ["Earbud Headphones"] },
+    { "type": "Chargers", "leaves": ["Wall Chargers", "Wireless Chargers"] }
+  ],
+  "excluded": "Screen protectors: clear glass, so photos show almost nothing.",
+  "pairs_per_type": 600,
+  "gold": { "labeled": 200, "usable": 175 },
+  "three_label_counts": { "match": 1212, "looks_worse": 361, "different_product": 411, "total": 1984 },
+  "variant_check": { "checked": 20, "variants": 14 },
+  "tables": [
+    { "name": "products", "what": "One row per product: title, category, price, rating" },
+    { "name": "reviews", "what": "Photo reviews: rating, text, date" },
+    { "name": "images", "what": "Every seller and customer photo URL + link check" },
+    { "name": "product_type", "what": "Maps 8 store categories to my 4 product types" },
+    { "name": "pairs", "what": "One listing photo + one customer photo of the same product" },
+    { "name": "gold_labels", "what": "My 200 hand labels" },
+    { "name": "ai_labels", "what": "Gemini's labels with model, prompt version, reason" },
+    { "name": "labels", "what": "Final label + train/val/test split per pair" },
+    { "name": "pair_gap", "what": "CNN looks worse score per pair" },
+    { "name": "review_scores", "what": "LSTM unhappy probability per review" }
+  ],
+  "sql_example": "SELECT pt.product_type,\n       COUNT(*)                       AS pairs,\n       ROUND(AVG(g.gap_score), 1)     AS avg_looks_worse_score\nFROM labels l\nJOIN pair_gap g      ON g.pair_id = l.pair_id\nJOIN products p      ON p.parent_asin = l.parent_asin\nJOIN product_type pt ON pt.leaf_category = p.leaf_category\nGROUP BY pt.product_type\nORDER BY avg_looks_worse_score DESC;",
+  "fixes": [
+    {
+      "problem": "The dataset's download links were dead (404).",
+      "fix": "Switched to the lab's current host, with a Hugging Face mirror as backup, and added a link check.",
+      "lesson": "Always test data sources before building on them."
+    },
+    {
+      "problem": "Keyword search for categories pulled in junk like briefcases and computer case fans.",
+      "fix": "Used an exact list of 8 store categories instead of keywords.",
+      "lesson": "Exact filters beat clever ones."
+    },
+    {
+      "problem": "Gemini's free daily limit ran out after 8 pairs.",
+      "fix": "Switched to the lighter Flash-Lite model and labeled 8 pairs per request. Stayed 100% free.",
+      "lesson": "Batch requests when an API is rate-limited."
+    },
+    {
+      "problem": "The 'different product' label was confusing: 14 of 20 checked were just another color of the same listing.",
+      "fix": "Dropped that label. The final task is match vs. looks worse.",
+      "lesson": "Check a sample by hand before trusting a label."
+    },
+    {
+      "problem": "My first gap score (comparing photo fingerprints) was no better than a coin flip (AUC 0.47).",
+      "fix": "Used the fine-tuned CNN's own 'looks worse' probability instead (AUC 0.645).",
+      "lesson": "Raw embeddings notice background and lighting, not quality."
+    },
+    {
+      "problem": "The exported browser model wouldn't run: two built-in numbers had become inputs.",
+      "fix": "Moved them back inside the model file; the browser version now matches Keras to 0.000003.",
+      "lesson": "Always compare an exported model's answers with the original."
+    }
+  ]
+}
