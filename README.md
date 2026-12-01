@@ -5,6 +5,8 @@ actually receive. It compares the seller's photo with customers' own photos and 
 (a CNN with transfer learning, and an RNN), then puts it all in an interactive website where the models run live
 in your browser.
 
+**What the model is for:** someone looking at a listing asks, "Will what arrives look like this photo?" That's a real question people can't answer from the listing alone. Your headphone + phone case test is outside that job. The "same product?" check I suggested isn't the feature; it's a guardrail so the demo doesn't give nonsense answers to nonsense input. Real apps have those too. But it doesn't make the model better.
+
 > **Headline finding:** more than 1 in 3 phone cases look worse in real life than in their listing photo
 > (35.5% of labeled pairs), compared with fewer than 1 in 10 chargers (8.7%).
 
