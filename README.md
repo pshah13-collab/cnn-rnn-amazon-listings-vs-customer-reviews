@@ -5,7 +5,34 @@ actually receive. It compares the seller's photo with customers' own photos and 
 (a CNN with transfer learning, and an RNN), then puts it all in an interactive website where the models run live
 in your browser.
 
-**What the model is for:** someone looking at a listing asks, "Will what arrives look like this photo?" That's a real question people can't answer from the listing alone. Your headphone + phone case test is outside that job. The "same product?" check I suggested isn't the feature; it's a guardrail so the demo doesn't give nonsense answers to nonsense input. Real apps have those too. But it doesn't make the model better.
+**What the model is for:** someone looking at a listing asks, "Will what arrives look like this photo?" That's a real question people can't answer from the listing alone. If there are two different product like Seller photo = headphone and buyer photo is phone case, that test is outside the job, simply that is not what it does. The "same product?" check  isn't the feature; it's a guardrail so the demo doesn't give nonsense answers to nonsense input.
+
+**What it does, step by step:**
+1. **Input:** two photos of the *same* product: the seller's listing photo and a customer's real photo.
+2. **Reading the photos:** both go through the same CNN (EfficientNet-B0, pretrained on millions of photos and then
+   fine-tuned on this project's pairs). Early layers pick up colors and edges, middle layers textures and parts,
+   and late layers whole shapes. Each photo ends up as 1,280 numbers, a "fingerprint" of how it looks.
+3. **Comparing:** a small layer on top compares the two fingerprints: where they differ, and by how much.
+4. **Output:** a **looks worse score** from 0 to 100, meaning how sure the model is that the customer's photo looks
+   worse than the listing. 72 means 72% sure. Scores of 50 and above count as "looks worse," below 50 as "matches."
+5. **Explanation:** a heatmap shows which parts of each photo pushed the score up (red) and which didn't matter (blue).
+
+**What "looks worse" means here:** the same item, but the real one looks cheaper, duller, flimsier or a different
+shade than the listing promised. It does **not** mean "a different product," a damaged box or a bad photo.
+
+**How to read the score:**
+- **High (70+):** the model sees a clear gap between the listing and reality.
+- **Around 50:** the model isn't sure. That's often the honest answer when the customer photo is dark, blurry or
+  taken from an odd angle.
+- **Low (under 30):** the customer's photo looks like the listing.
+
+**How reliable is it?** On 132 photo pairs that I labeled by hand (from products the model never saw), it's
+better than guessing but far from perfect (AUC 0.65). One customer photo can be thrown off by lighting, background
+or a hand in the frame, so treat a single score as a hint, not a verdict. Adding the review text raises the AUC to
+0.75, and averaging over many customer photos of the same product should help more (see "What I'd do next").
+
+**What it can't do (yet):** it has no "these are different products" answer. Two unrelated photos still get a score,
+usually around 50%, and that score is meaningless. The planned guardrail will catch that case before scoring.
 
 > **Headline finding:** more than 1 in 3 phone cases look worse in real life than in their listing photo
 > (35.5% of labeled pairs), compared with fewer than 1 in 10 chargers (8.7%).
