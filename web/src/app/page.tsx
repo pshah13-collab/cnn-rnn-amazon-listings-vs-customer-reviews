@@ -4,11 +4,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { MotionConfig, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowDown, ArrowRight, BarChart3, Database, MessageSquareText, ScanSearch } from "lucide-react";
-import { ScratchCard } from "@/components/story/ScratchCard";
 import { DeliveryIntro, INTRO_STEPS } from "@/components/story/DeliveryIntro";
 import { PlaceholderBadge } from "@/components/theme/PlaceholderBadge";
-import { getFindings, getPipelineStats, getProductsSample } from "@/lib/data";
-import type { FindingsData, PipelineStats, ProductPair } from "@/lib/types";
+import { getFindings, getPipelineStats } from "@/lib/data";
+import type { FindingsData, PipelineStats } from "@/lib/types";
 
 /** Nearest "1 in N", worded honestly: "Nearly 1 in 4" for 23%, "More than 1 in 3" for 35%. */
 function oneInN(pct: number) {
@@ -31,9 +30,7 @@ const DOORS = [
 export default function HomePage() {
   const [stats, setStats] = useState<PipelineStats | null>(null);
   const [findings, setFindings] = useState<FindingsData | null>(null);
-  const [pairs, setPairs] = useState<ProductPair[]>([]);
   const [placeholder, setPlaceholder] = useState(false);
-  const [idx, setIdx] = useState(0);
   const [open, setOpen] = useState<number[]>([]);
   const [step, setStep] = useState(0);
   const storyRef = useRef<HTMLDivElement>(null);
@@ -42,22 +39,11 @@ export default function HomePage() {
     setStep(Math.min(INTRO_STEPS - 1, Math.max(0, Math.floor(p * INTRO_STEPS)))));
 
   useEffect(() => {
-    Promise.all([getPipelineStats(), getFindings(), getProductsSample()])
-      .then(([s, f, p]) => {
+    Promise.all([getPipelineStats(), getFindings()])
+      .then(([s, f]) => {
         setStats(s);
         setFindings(f);
-        setPlaceholder(s.placeholder || f.placeholder || p.placeholder);
-        // featured pair first, then alternate "looks worse" / "match" so "Next one" shows both outcomes
-        const featured = p.products.find((x) => x.featured) ?? p.products[0];
-        const rest = p.products.filter((x) => x !== featured);
-        const worse = rest.filter((x) => x.human_label === "looks_worse");
-        const match = rest.filter((x) => x.human_label === "match");
-        const mixed: ProductPair[] = [];
-        for (let i = 0; i < Math.max(worse.length, match.length); i++) {
-          if (match[i]) mixed.push(match[i]);
-          if (worse[i]) mixed.push(worse[i]);
-        }
-        setPairs(featured ? [featured, ...mixed] : mixed);
+        setPlaceholder(s.placeholder || f.placeholder);
       })
       .catch((e) => console.error("Could not load data", e));
   }, []);
@@ -80,8 +66,6 @@ export default function HomePage() {
       .slice(0, 3);
   }, [findings]);
 
-  const pair = pairs.length ? pairs[idx % pairs.length] : null;
-
   return (
     <div className="bg-paper-grain">
       {/* Scroll story: each screen of scrolling moves the cartoon one step */}
@@ -99,8 +83,8 @@ export default function HomePage() {
       </MotionConfig>
 
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12 grid gap-10 lg:grid-cols-2 lg:items-center">
-        <div className="space-y-5">
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12 text-center">
+        <div className="space-y-5 flex flex-col items-center">
           <p className="font-mono text-xs uppercase tracking-[0.3em] text-stamp-red">Reel vs. Real</p>
           <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.05] tracking-wide text-neutral-900 dark:text-white text-balance">
             {headline
@@ -108,37 +92,13 @@ export default function HomePage() {
               : "Do product photos tell the truth?"}
           </h1>
           {headline && stats && (
-            <p className="max-w-xl text-lg text-neutral-700 dark:text-neutral-300">
+            <p className="max-w-2xl text-lg text-neutral-700 dark:text-neutral-300">
               I trained a CNN on <strong className="font-mono">{stats.labeling.final_pairs.toLocaleString()}</strong> real listing-vs-customer photo pairs to measure when listings oversell.
             </p>
           )}
           <PlaceholderBadge placeholder={placeholder} />
         </div>
 
-        <div className="mx-auto w-full max-w-md space-y-3">
-          {pair ? (
-            <>
-              <ScratchCard
-                key={pair.pair_id}
-                sellerSrc={pair.seller_images[0]}
-                customerSrc={pair.customer_images[0]}
-                score={pair.photo_gap_score}
-                humanLabel={pair.human_label}
-              />
-              <div className="flex items-center justify-between gap-3">
-                <p className="min-w-0 truncate font-mono text-[11px] uppercase text-neutral-500" title={pair.title}>
-                  {pair.category} · {pair.title}
-                </p>
-                <button type="button" onClick={() => setIdx((i) => i + 1)}
-                  className="shrink-0 inline-flex items-center gap-1 rounded-full bg-neutral-900 dark:bg-white px-4 py-2 font-mono text-xs font-bold uppercase text-white dark:text-neutral-900 hover:bg-stamp-red dark:hover:bg-stamp-red dark:hover:text-white">
-                  Next one <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            </>
-          ) : (
-            <div className="aspect-square w-full animate-pulse rounded-3xl bg-neutral-200 dark:bg-neutral-800" aria-label="Loading a photo pair" />
-          )}
-        </div>
       </section>
 
       {/* Headline findings: tap to expand */}

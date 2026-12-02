@@ -261,7 +261,7 @@ Max one short sentence per section; anything longer goes behind a toggle. Every 
 The UI says **"Looks worse score"** (never "Photo Gap Score"). One color scale everywhere: blue = low, red = high.
 
 ### `/` — Home (the scroll story)
-- Hero: "Do product photos tell the truth?", `pipeline_stats.findings_headline`, 3 number chips.
+- Scroll cartoon (`DeliveryIntro`), then a centered hero: generic "1 in N products look worse" headline + subline (no scratch card).
 - `<CnnStory scrollDriven>` (`web/src/components/story/CnnStory.tsx`): a sticky diagram modeled on the classic
   "input → conv layers → fully connected → output" CNN figure, for our two photos. Scrolling moves through 8 steps:
   photos → layer 1 (edges & colors) → layer 2 (textures) → layer 3 (shapes) → 1,280 numbers per photo → compare →
