@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Reel vs. Real — E-Commerce Photo Gap Analysis",
+  title: "CNN + RNN: Amazon Listings vs. Customer Reviews",
   description:
     "Measuring the gap between glossy seller listing photos and real customer deliveries using computer vision and review analysis.",
 };

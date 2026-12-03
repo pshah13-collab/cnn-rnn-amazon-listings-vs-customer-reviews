@@ -1,4 +1,4 @@
-# Reel vs. Real
+# CNN + RNN: Amazon Listings vs. Customer Reviews
 
 **Do product photos tell the truth?** This project measures how much online listing photos oversell what customers
 actually receive. It compares the seller's photo with customers' own photos and reviews using deep learning

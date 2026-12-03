@@ -39,7 +39,7 @@ export function RevealSlider({
       aria-valuenow={sliderPos}
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-label="Reel vs Real photo comparison slider"
+      aria-label="Listing vs. customer photo comparison slider"
     >
       {/* Background: Customer Photo (REAL) */}
       <div className={`relative w-full ${aspectRatio}`}>

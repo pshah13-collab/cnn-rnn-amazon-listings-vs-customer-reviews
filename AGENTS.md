@@ -1,11 +1,11 @@
-# AGENTS.md — Reel vs. Real
+# AGENTS.md — CNN + RNN: Amazon Listings vs. Customer Reviews
 
 Read this file before doing anything in this repo. It describes the project, the website you are helping build,
 the data formats, and the order to build things in.
 
 ## 1. The project in one paragraph
 
-**Reel vs. Real** measures how much online electronics listings oversell what customers actually receive.
+**CNN + RNN: Amazon Listings vs. Customer Reviews** (formerly "Reel vs. Real") measures how much online electronics listings oversell what customers actually receive.
 It compares **seller photos** with **customer review photos** from the Amazon Reviews 2023 dataset
 (Electronics + Cell Phones & Accessories), using:
 

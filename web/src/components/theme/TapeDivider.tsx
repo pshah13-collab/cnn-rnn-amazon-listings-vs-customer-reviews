@@ -6,7 +6,7 @@ interface TapeDividerProps {
 }
 
 export function TapeDivider({
-  label = "REEL VS REAL • INSPECTED & VERIFIED DISCREPANCY ANALYSIS • BATCH #2023",
+  label = "LISTINGS VS REVIEWS • INSPECTED & VERIFIED DISCREPANCY ANALYSIS • BATCH #2023",
   className = "",
 }: TapeDividerProps) {
   return (

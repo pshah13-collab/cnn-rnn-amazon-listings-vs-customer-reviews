@@ -85,7 +85,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-12 text-center">
         <div className="space-y-5 flex flex-col items-center">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] text-stamp-red">Reel vs. Real</p>
+          <p className="font-mono text-xs uppercase tracking-[0.3em] text-stamp-red">CNN + RNN: Amazon Listings vs. Customer Reviews</p>
           <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-[1.05] tracking-wide text-neutral-900 dark:text-white text-balance">
             {headline
               ? <>{headline.prefix}<span className="text-stamp-red">1 in {headline.n}</span> products look worse in real life than in their listing photo.</>

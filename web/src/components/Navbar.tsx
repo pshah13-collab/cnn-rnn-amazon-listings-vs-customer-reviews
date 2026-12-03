@@ -30,18 +30,18 @@ export function Navbar() {
             >
               <div className="flex items-center shadow-sm">
                 <span className="flex items-center justify-center px-2 py-1 bg-reel-charcoal text-reel-text text-xs font-mono font-bold border border-neutral-700 rounded-l">
-                  REEL
+                  CNN
                 </span>
                 <span className="flex items-center justify-center px-2 py-1 bg-stamp-red text-white text-xs font-mono font-black border border-stamp-red rounded-r">
-                  REAL
+                  RNN
                 </span>
               </div>
               <div className="flex flex-col">
                 <span className="font-heading tracking-wide text-lg sm:text-xl font-bold uppercase leading-none">
-                  Reel vs. Real
+                  <span className="hidden sm:inline">Amazon </span>Listings vs. <span className="hidden sm:inline">Customer </span>Reviews
                 </span>
                 <span className="font-mono text-[10px] text-real-muted dark:text-reel-muted tracking-tight">
-                  Listing Photo Gap Analysis
+                  Photos (CNN) + review text (RNN)
                 </span>
               </div>
             </Link>

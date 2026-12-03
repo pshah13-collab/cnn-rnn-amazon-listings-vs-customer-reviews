@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 
 /**
  * Cartoon intro for Home: a truck delivers a parcel, the customer opens it, the product looks nothing
- * like the listing, they're shocked, pull out their phone and open Reel vs. Real (zoom into the screen).
+ * like the listing, they're shocked, pull out their phone and open the site (zoom into the screen).
  * Pure inline SVG + framer-motion; no image files. Steps are driven by scrolling (see app/page.tsx).
  */
 
@@ -18,8 +18,8 @@ const CAPTIONS = [
   "It looked amazing in the listing…",
   "…but this is what arrived.",
   "Wait. What?!",
-  "Time to check Reel vs. Real.",
-  "Welcome to Reel vs. Real",
+  "Time to check the listing against the reviews.",
+  "Amazon Listings vs. Customer Reviews",
 ];
 
 const INK = "#16161A";
@@ -46,7 +46,7 @@ export function DeliveryIntro({ step }: { step: number }) {
         style={{ transformOrigin: `${(PHONE.x / 800) * 100}% ${(PHONE.y / 360) * 100}%` }}
       >
         <svg viewBox="0 0 800 360" className="block h-auto w-full" role="img"
-          aria-label="Cartoon: a delivery arrives, the customer opens the box, the product looks much worse than its listing photo, and they open Reel vs. Real on their phone.">
+          aria-label="Cartoon: a delivery arrives, the customer opens the box, the product looks much worse than its listing photo, and they open this site on their phone.">
           <defs>
             <linearGradient id="shiny" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0" stopColor="#7FE0D3" />
@@ -188,9 +188,9 @@ export function DeliveryIntro({ step }: { step: number }) {
                 <rect x={PHONE.x - 11} y={PHONE.y - 19} width="22" height="38" rx="4" fill={INK} />
                 <rect x={PHONE.x - 8.5} y={PHONE.y - 15} width="17" height="30" rx="1.5" fill={PAPER} />
                 <rect x={PHONE.x - 8.5} y={PHONE.y - 15} width="8.5" height="30" fill="#232329" />
-                <text x={PHONE.x} y={PHONE.y - 2} textAnchor="middle" fontFamily="sans-serif" fontWeight="900" fontSize="4.2" fill={RED}>REEL</text>
-                <text x={PHONE.x} y={PHONE.y + 3} textAnchor="middle" fontFamily="sans-serif" fontWeight="700" fontSize="3" fill={INK}>vs.</text>
-                <text x={PHONE.x} y={PHONE.y + 8} textAnchor="middle" fontFamily="sans-serif" fontWeight="900" fontSize="4.2" fill={TEAL}>REAL</text>
+                <text x={PHONE.x} y={PHONE.y - 2} textAnchor="middle" fontFamily="sans-serif" fontWeight="900" fontSize="4.2" fill={RED}>CNN</text>
+                <text x={PHONE.x} y={PHONE.y + 3} textAnchor="middle" fontFamily="sans-serif" fontWeight="700" fontSize="3" fill={INK}>+</text>
+                <text x={PHONE.x} y={PHONE.y + 8} textAnchor="middle" fontFamily="sans-serif" fontWeight="900" fontSize="4.2" fill={TEAL}>RNN</text>
               </motion.g>
             )}
           </motion.g>
@@ -208,9 +208,9 @@ export function DeliveryIntro({ step }: { step: number }) {
       <motion.div aria-hidden={step < 6} initial={false} animate={{ opacity: step >= 6 ? 1 : 0 }}
         transition={{ duration: 0.3, delay: step >= 6 ? 0.45 : 0 }}
         className="pointer-events-none absolute inset-0 grid grid-cols-2">
-        <div className="flex items-center justify-end bg-reel-charcoal pr-3 font-heading text-4xl sm:text-6xl font-bold uppercase text-reel-text">Reel</div>
-        <div className="flex items-center justify-start bg-real-paper pl-3 font-heading text-4xl sm:text-6xl font-bold uppercase text-real-text">
-          <span className="text-stamp-red mr-3 text-2xl sm:text-3xl">vs.</span>Real
+        <div className="flex items-center justify-end bg-reel-charcoal pr-3 font-heading text-3xl sm:text-6xl font-bold uppercase text-reel-text">Listings</div>
+        <div className="flex items-center justify-start bg-real-paper pl-3 font-heading text-3xl sm:text-6xl font-bold uppercase text-real-text">
+          <span className="text-stamp-red mr-3 text-2xl sm:text-3xl">vs.</span>Reviews
         </div>
       </motion.div>
 

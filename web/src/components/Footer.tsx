@@ -8,7 +8,7 @@ export function Footer() {
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <span className="font-heading text-xl font-bold uppercase tracking-wider text-neutral-900 dark:text-white">
-                Reel vs. Real
+                CNN + RNN: Amazon Listings vs. Customer Reviews
               </span>
               <span className="font-mono text-[10px] uppercase px-1.5 py-0.5 rounded bg-stamp-red/10 text-stamp-red border border-stamp-red/30 font-semibold">
                 AUDIT LOG
