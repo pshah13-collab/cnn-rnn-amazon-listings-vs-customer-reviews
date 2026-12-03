@@ -74,6 +74,10 @@ Everything runs in the browser. Uploaded photos and typed reviews never leave yo
 | Photo pairs labeled by AI | 2,280 |
 | Final labeled pairs | 1,573 (train 1,230 · validation 211 · test 132) |
 
+![Behind the data page: a 7-step pipeline tracker (Collect 169.4k → Filter 19.7k → Pair 2,280 → Label 200 → Clean 1,573 → Split 132 → Query 10) with the Collect step open](docs/images/data-pipeline.png)
+
+*The live pipeline on the site's **Behind the data** page: click any step to see its numbers.*
+
 ### 2. Labels (for $0)
 - A **pair** = one listing photo + one customer photo of the same product. Label: **match** or **looks worse**.
 - I labeled **200 pairs by hand** (175 usable). This "gold set" is the only data the models are tested on.
